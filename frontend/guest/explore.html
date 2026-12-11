@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D tour · Bistro</title>
+  <link rel="stylesheet" href="/shared/styles.css">
+  <link rel="stylesheet" href="/explore.css">
+  <script type="importmap">
+    { "imports": { "three": "/shared/vendor/three/three.module.js", "three/addons/": "/shared/vendor/three/addons/" } }
+  </script>
+</head>
+<body class="explore-page">
+  <header class="site-header">
+    <a class="brand" href="/">Bistro</a>
+    <nav>
+      <a href="/">Book a table</a>
+      <a href="/explore.html" aria-current="page">3D tour</a>
+      <a href="/booking.html">My booking</a>
+    </nav>
+  </header>
+
+  <main class="explore">
+    <!-- 3D view -->
+    <section class="viewer" aria-label="3D view of the restaurant">
+      <div id="stage" class="stage" tabindex="0" aria-describedby="controls-help"></div>
+
+      <div class="hud hud-top">
+        <div class="segmented" role="group" aria-label="View">
+          <button type="button" data-mode="orbit" aria-pressed="true">Orbit</button>
+          <button type="button" data-mode="walk" aria-pressed="false">Walk</button>
+          <button type="button" data-mode="top" aria-pressed="false">Top-down</button>
+        </div>
+        <div class="segmented" role="group" aria-label="Floor">
+          <button type="button" data-floor="0" aria-pressed="true">Ground floor</button>
+          <button type="button" data-floor="1" aria-pressed="false">First floor</button>
+          <button type="button" data-floor="all" aria-pressed="false">Whole building</button>
+        </div>
+      </div>
+
+      <div class="hud hud-right">
+        <button type="button" class="icon-btn" id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+        <button type="button" class="icon-btn" id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+        <button type="button" class="icon-btn" id="reset-view" aria-label="Reset view" title="Reset view">⟲</button>
+      </div>
+
+      <div class="hud hud-bottom">
+        <ul class="legend-3d" aria-label="Table colours">
+          <li><span class="dot available"></span>Available</li>
+          <li><span class="dot reserved"></span>Reserved</li>
+          <li><span class="dot occupied"></span>Occupied</li>
+          <li><span class="dot unavailable"></span>Unavailable</li>
+        </ul>
+        <p id="controls-help" class="controls-help"></p>
+      </div>
+
+      <div id="tooltip" class="tooltip" hidden></div>
+      <div id="no-webgl" class="no-webgl" hidden>
+        <h2>3D view not available</h2>
+        <p>Your browser could not start 3D graphics. You can still choose a table from the list and book it.</p>
+      </div>
+    </section>
+
+    <!-- Side panel -->
+    <aside class="side" aria-label="Booking">
+      <section class="panel">
+        <h1>Explore and pick your table</h1>
+        <form id="when-form" class="when-grid">
+          <label>Date <input type="date" name="date" required></label>
+          <label>Time <select name="time" required></select></label>
+          <label>Guests <input type="number" name="partySize" min="1" max="50" value="2" required></label>
+        </form>
+        <p class="hint" id="sync-note" aria-live="polite"></p>
+      </section>
+
+      <section class="panel" id="details" hidden aria-live="polite">
+        <div class="details-head">
+          <h2 id="d-title"></h2>
+          <span id="d-status" class="status-pill"></span>
+        </div>
+        <p id="d-reason" class="note"></p>
+        <dl class="details" id="d-facts"></dl>
+        <div id="d-features" class="chip-list small-gap"></div>
+        <div id="d-times-wrap" hidden>
+          <h3>Free times for your party</h3>
+          <div id="d-times" class="chip-list small-gap"></div>
+        </div>
+        <form id="reserve-form" class="form-stack" hidden>
+          <h3 id="reserve-title"></h3>
+          <label>Your name <input name="name" autocomplete="name" required maxlength="60"></label>
+          <label>Phone <input name="phone" type="tel" autocomplete="tel" required placeholder="+44 7700 900123"></label>
+          <label>Notes (optional) <input name="notes" maxlength="200" placeholder="Birthday, high chair…"></label>
+          <button type="submit">Reserve this table</button>
+        </form>
+        <p id="reserve-message" class="message" role="status"></p>
+      </section>
+
+      <section class="panel success-panel" id="confirmation" hidden>
+        <h2>You're booked!</h2>
+        <p>Your booking code</p>
+        <p class="code" id="c-code"></p>
+        <dl class="details" id="c-facts"></dl>
+        <p class="hint">Keep the code. You need it with the last 4 digits of your phone to view, change or cancel.</p>
+        <div class="actions">
+          <a class="button-link" id="c-manage" href="/booking.html">Manage booking</a>
+          <button type="button" class="secondary" id="c-close">Book another table</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>AI seating suggestions</h2>
+        <form id="ai-form" class="form-row">
+          <label>I'd like
+            <select name="preference">
+              <option value="any">Any good table</option>
+              <option value="window">By the window</option>
+              <option value="outdoor">Outdoors (balcony)</option>
+              <option value="quiet">Somewhere quiet</option>
+              <option value="romantic">Romantic</option>
+              <option value="view">A street view</option>
+              <option value="bar">Near the bar</option>
+              <option value="group">Room for a group</option>
+              <option value="step-free">Step-free access</option>
+            </select>
+          </label>
+          <button type="submit" class="secondary">Suggest</button>
+        </form>
+        <p id="ai-mode" class="hint"></p>
+        <ol id="ai-list" class="ai-list"></ol>
+      </section>
+
+      <section class="panel">
+        <h2>All tables</h2>
+        <div id="table-list" class="table-list"></div>
+      </section>
+    </aside>
+  </main>
+
+  <script type="module" src="/explore.js"></script>
+</body>
+</html>

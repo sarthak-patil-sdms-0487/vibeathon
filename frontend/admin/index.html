@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin · Bistro</title>
+  <link rel="stylesheet" href="/shared/styles.css">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body class="admin-body">
+  <!-- Admin dashboard: one page, sections switched by the URL hash (#overview, #billing/12, ...). -->
+  <div class="admin-shell">
+    <aside class="sidebar" aria-label="Admin sections">
+      <a class="side-brand" href="#overview">
+        <span class="side-name" id="brand-name">Bistro</span>
+        <span class="side-sub">Admin dashboard</span>
+      </a>
+      <nav class="side-nav" id="side-nav">
+        <a href="#overview" data-view="overview">Overview</a>
+        <a href="#reservations" data-view="reservations">Reservations</a>
+        <a href="#floor" data-view="floor">Floor management</a>
+        <a href="#billing" data-view="billing">Billing</a>
+        <a href="#analytics" data-view="analytics">Analytics</a>
+        <a href="#predictions" data-view="predictions">Predictions</a>
+        <a href="#vlm" data-view="vlm">Live VLM</a>
+        <a href="#assistant" data-view="assistant">AI assistant</a>
+        <a href="#alerts" data-view="alerts">Alerts <span class="nav-count" id="alert-count" hidden></span></a>
+      </nav>
+      <div class="side-links">
+        <a href="/staff/">Host board</a>
+        <a href="/">Customer site</a>
+        <a href="/explore.html">3D view</a>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="topbar-title" id="topbar-title">Overview</span>
+          <span class="muted" id="clock" aria-live="off"></span>
+        </div>
+        <div class="topbar-right">
+          <span class="ai-pill" id="ai-vlm" title="Vision model (camera analysis)">VLM …</span>
+          <span class="ai-pill" id="ai-llm" title="Language model (assistant, insights, seating)">LLM …</span>
+        </div>
+      </header>
+      <p id="toast" class="message toast" role="status" aria-live="polite"></p>
+      <main id="view" class="view" tabindex="-1">
+        <p class="muted">Loading…</p>
+      </main>
+      <footer class="admin-footer">
+        Demo with synthetic data · <a href="/staff/">Host board</a> · <a href="/">Customer site</a> · <a href="/explore.html">3D view</a>
+      </footer>
+    </div>
+  </div>
+  <script type="module" src="/admin/admin.js"></script>
+</body>
+</html>

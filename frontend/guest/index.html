@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a table · Bistro</title>
+  <link rel="stylesheet" href="/shared/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">Bistro</a>
+    <nav>
+      <a href="/" aria-current="page">Book a table</a>
+      <a href="/explore.html">3D tour</a>
+      <a href="/booking.html">My booking</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Book a table</h1>
+    <p class="lead">Dinner 17:00–21:30. Every table is yours for 90 minutes.</p>
+    <p class="callout">Want a particular table? <a href="/explore.html">Walk through the restaurant in 3D</a>, see which tables are free and reserve the one you like.</p>
+
+    <!-- Step 1: when and how many -->
+    <section class="card" id="search">
+      <h2>1. When and how many?</h2>
+      <form id="search-form" class="form-row">
+        <label>Date <input type="date" name="date" required></label>
+        <label>Guests <input type="number" name="partySize" min="1" max="20" value="2" required></label>
+        <button type="submit">Find times</button>
+      </form>
+    </section>
+
+    <!-- Step 2: open times only, never other guests or tables -->
+    <section class="card" id="times" hidden>
+      <h2>2. Pick a time</h2>
+      <p class="note" id="times-note"></p>
+      <div id="time-list" class="chip-list"></div>
+    </section>
+
+    <!-- Step 3: guest details -->
+    <section class="card" id="details" hidden>
+      <h2>3. Your details</h2>
+      <p class="summary" id="details-summary"></p>
+      <form id="details-form" class="form-row">
+        <label>Name <input name="name" required maxlength="60" autocomplete="name"></label>
+        <label>Phone <input name="phone" type="tel" required autocomplete="tel" placeholder="555-0123"></label>
+        <button type="submit">Confirm booking</button>
+      </form>
+    </section>
+
+    <!-- Confirmation with booking code -->
+    <section class="card success" id="confirmation" hidden>
+      <h2>You're booked</h2>
+      <p class="summary" id="confirm-summary"></p>
+      <p>Your booking code</p>
+      <p class="code" id="booking-code"></p>
+      <p>Use this code and the last 4 digits of your phone to check, cancel, or tell us you're running late.</p>
+      <div class="actions">
+        <a id="manage-link" class="button-link" href="/booking.html">View my booking</a>
+        <button type="button" id="book-another" class="secondary">Book another table</button>
+      </div>
+    </section>
+
+    <p id="message" class="message" role="status"></p>
+  </main>
+
+  <footer class="site-footer">Demo with synthetic data · <a href="/staff/">Host board</a> · <a href="/admin/">Admin</a></footer>
+  <script type="module" src="/guest.js"></script>
+</body>
+</html>

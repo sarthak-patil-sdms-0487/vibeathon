@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seating board · Bistro staff</title>
+  <link rel="stylesheet" href="/shared/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <span class="brand">Bistro · Staff</span>
+    <nav>
+      <a href="/staff/" aria-current="page">Seating board</a>
+      <a href="/admin/">Admin dashboard</a>
+      <a href="/" target="_blank" rel="noopener">Guest site ↗</a>
+    </nav>
+  </header>
+
+  <main class="container wide">
+    <div class="toolbar">
+      <h1>Seating board</h1>
+      <form id="view-form" class="form-row">
+        <label>Date <input type="date" name="date" required></label>
+        <label>Time <input type="time" name="time" step="300" required></label>
+        <button type="button" id="now-btn" class="secondary">Now</button>
+      </form>
+      <span id="last-updated" class="muted" aria-live="polite"></span>
+    </div>
+
+    <div class="legend" id="legend">
+      <span class="badge free">Free</span>
+      <span class="badge reserved">Reserved</span>
+      <span class="badge seated">Seated</span>
+    </div>
+
+    <div class="staff-layout">
+      <div>
+        <!-- One card per table for the chosen date/time -->
+        <section class="card">
+          <h2>Tables</h2>
+          <div id="board" class="board"><p class="muted">Loading tables…</p></div>
+        </section>
+
+        <!-- The day's bookings with status buttons -->
+        <section class="card">
+          <h2>Bookings for the day</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Time</th><th>Guest</th><th>Guests</th><th>Table</th><th>Source</th><th>Status</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="booking-rows"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <aside>
+        <p id="message" class="message" role="status"></p>
+
+        <!-- Seat a walk-in now -->
+        <section class="card">
+          <h2>Walk-in</h2>
+          <form id="walkin-form" class="form-stack">
+            <label>Guests <input type="number" name="partySize" min="1" max="20" value="2" required></label>
+            <label>Name (optional) <input name="name" maxlength="60"></label>
+            <button type="submit">Seat now</button>
+          </form>
+        </section>
+
+        <!-- Booking taken over the phone -->
+        <section class="card">
+          <h2>Phone booking</h2>
+          <form id="phone-form" class="form-stack">
+            <label>Name <input name="name" required maxlength="60"></label>
+            <label>Phone <input name="phone" type="tel" required></label>
+            <label>Guests <input type="number" name="partySize" min="1" max="20" value="2" required></label>
+            <label>Date <input type="date" name="date" required></label>
+            <label>Time <input type="time" name="time" step="300" value="19:00" required></label>
+            <label>Table
+              <select name="tableId"><option value="">Best fit (automatic)</option></select>
+            </label>
+            <button type="submit">Book</button>
+          </form>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script type="module" src="/staff/staff.js"></script>
+</body>
+</html>

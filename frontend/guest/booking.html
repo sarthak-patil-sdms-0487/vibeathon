@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My booking · Bistro</title>
+  <link rel="stylesheet" href="/shared/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">Bistro</a>
+    <nav>
+      <a href="/">Book a table</a>
+      <a href="/explore.html">3D tour</a>
+      <a href="/booking.html" aria-current="page">My booking</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>My booking</h1>
+
+    <!-- Look up with code + last 4 phone digits -->
+    <section class="card">
+      <form id="lookup-form" class="form-row">
+        <label>Booking code <input name="code" placeholder="RSV-4F7K" required autocapitalize="characters"></label>
+        <label>Last 4 digits of phone <input name="phone4" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required></label>
+        <button type="submit">Find my booking</button>
+      </form>
+    </section>
+
+    <!-- Live status (refreshes every 5 s so staff changes show up) -->
+    <section class="card" id="booking-panel" hidden>
+      <h2>Booking <span id="b-code"></span> <span id="b-status" class="badge"></span></h2>
+      <p class="note" id="b-note"></p>
+      <dl class="details" id="b-details"></dl>
+      <div class="actions">
+        <button type="button" id="change-btn" class="secondary" hidden>Change date, time or guests</button>
+        <a class="button-link light" id="view-3d" href="/explore.html" hidden>See the restaurant in 3D</a>
+        <button type="button" id="late-btn" class="secondary" hidden>Running 15 min late</button>
+        <button type="button" id="cancel-btn" class="danger" hidden>Cancel booking</button>
+      </div>
+
+      <!-- Reschedule: same rules as a new booking; the guest's own slot does not block them -->
+      <form id="change-form" class="form-stack change-form" hidden>
+        <h3>Change your booking</h3>
+        <div class="form-row">
+          <label>Date <input type="date" name="date" required></label>
+          <label>Guests <input type="number" name="partySize" min="1" max="50" required></label>
+          <label>Time <select name="time" required></select></label>
+        </div>
+        <p class="hint" id="change-hint"></p>
+        <div class="actions">
+          <button type="submit">Save changes</button>
+          <button type="button" class="secondary" id="change-close">Keep it as it is</button>
+        </div>
+      </form>
+      <p class="hint" id="b-updated"></p>
+    </section>
+
+    <p id="message" class="message" role="status"></p>
+  </main>
+
+  <footer class="site-footer">Demo with synthetic data · <a href="/staff/">Host board</a> · <a href="/admin/">Admin</a></footer>
+  <script type="module" src="/booking.js"></script>
+</body>
+</html>
